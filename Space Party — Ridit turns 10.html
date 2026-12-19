@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Space Party — Ridit turns 10</title>
+<meta name="claude:search" content="A mobile-first birthday invitation styled as a retro pixel-art arcade game. Visitors play a quick space shooter duel against an alien, three lives each, then get a themed invite popup. Below the game sits a pixel invitation card with date, time, venue, map and RSVP buttons.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+:root{--ink:#0d0f1e;--bar:#15172a;--panel:#1b1f38;--blue:#3567e8;--blue2:#5a8cff;--blue3:#2246b5;--lite:#a9c8ff;--yel:#ffd84a;--pink:#ff5fd2;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:#2350c9}
+body{font-family:'Press Start 2P',monospace;color:#fff;min-height:100vh;overflow-x:clip;background-color:#2350c9;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.3px),radial-gradient(rgba(5,10,40,.2) 1px,transparent 1.3px);background-size:6px 6px;background-position:0 0,3px 3px;-webkit-user-select:none;user-select:none}
+a{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<style>
+.app{max-width:440px;margin:0 auto;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:var(--bar);border-bottom:4px solid #2b2f52;box-shadow:0 4px 0 var(--ink);display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 10px;padding-top:max(12px,env(safe-area-inset-top))}
+header h1{font-size:clamp(11px,3.7vw,15px);text-shadow:2px 2px 0 var(--ink);display:flex;gap:8px;align-items:center;white-space:nowrap}
+header h1 i{color:var(--lite);font-style:normal}
+.ib{background:none;border:0;color:var(--lite);width:40px;height:40px;display:grid;place-items:center;cursor:pointer;border-radius:6px}
+.ib:focus-visible,.btn:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.ib svg{width:24px;height:24px}
+.rt{display:flex}
+</style>
+<header>
+  <h1 style="padding-left:6px"><i>★</i>SPACE PARTY<i>★</i></h1>
+  <div class="rt">
+    <button class="ib" id="snd" aria-label="Sound on/off"><svg viewBox="0 0 24 24" fill="currentColor" id="sndIco"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 8.5q2 3.5 0 7" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M18 6q4 6 0 12" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></button>
+    <button class="ib" id="menu" aria-label="How to play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v2h2v6h-2v2h-3v3h-4v-4h2v-2h3V6h-6v3H5V5h2z"/><rect x="10" y="18" width="4" height="3"/></svg></button>
+  </div>
+</header>
+
+<main style="padding:18px 12px calc(30px + env(safe-area-inset-bottom))">
+<style>
+.console{background:#2a2e4a;border:4px solid var(--ink);border-radius:14px;padding:10px;box-shadow:inset 0 0 0 3px #3b4068,0 6px 0 var(--ink)}
+.bezel{background:var(--ink);border-radius:12px;padding:7px;box-shadow:inset 0 0 0 3px #22263f}
+.screen{position:relative;border-radius:16px/12px;overflow:hidden;aspect-ratio:150/126;background:#1d3f9e;touch-action:manipulation}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.scan{pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 34px rgba(0,0,30,.6)}
+.ov{position:absolute;inset:0;pointer-events:none}
+.big{position:absolute;left:0;right:0;top:15%;text-align:center;font-size:clamp(30px,11.5vw,50px);color:transparent;background:linear-gradient(#fff 0 56%,#4a86ff 56%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)) drop-shadow(0 4px 0 #0a0c1a)}
+.big.mid{font-size:clamp(20px,7.4vw,32px);top:18%}
+.big.pop{animation:pop .4s steps(4)}
+@keyframes pop{0%{transform:scale(2.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.start{pointer-events:auto;position:absolute;left:50%;bottom:7%;transform:translateX(-50%);font-family:inherit;font-size:11px;color:var(--yel);background:var(--ink);border:3px solid var(--yel);border-radius:4px;padding:11px 14px;cursor:pointer;animation:blink 1s steps(2) infinite;white-space:nowrap}
+@keyframes blink{50%{border-color:#7a6a20;color:#c7a92a}}
+.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:9px;margin-top:12px}
+.btn{font-family:inherit;font-size:clamp(10px,3.3vw,13px);color:#fff;background:var(--blue);border:3px solid var(--ink);border-radius:6px;padding:17px 4px;box-shadow:inset 0 3px 0 var(--blue2),inset 0 -4px 0 var(--blue3),0 4px 0 var(--ink);text-shadow:2px 2px 0 var(--ink);cursor:pointer;touch-action:none;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.btn.on{transform:translateY(3px);box-shadow:inset 0 3px 0 var(--blue3),0 1px 0 var(--ink);background:#2c5bd6}
+.tri{width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;opacity:.55}
+.tri.l{border-right:7px solid #fff}.tri.r{border-left:7px solid #fff}
+.tri.lit{opacity:1;filter:drop-shadow(0 0 3px var(--yel))}
+.hint{font-family:'VT323',monospace;font-size:18px;color:var(--lite);text-align:center;margin-top:12px;line-height:1.1}
+</style>
+<section class="console" aria-label="Space duel game">
+  <div class="bezel"><div class="screen" id="screen">
+    <canvas id="cv" width="150" height="126"></canvas>
+    <div class="scan"></div>
+    <div class="ov"><div class="big" id="big">FIGHT!</div><button class="start" id="start">▶ TAP TO START</button></div>
+  </div></div>
+  <div class="controls">
+    <button class="btn" id="bMove" aria-label="Move: press left or right half"><span class="tri l" id="triL"></span>MOVE<span class="tri r" id="triR"></span></button>
+    <button class="btn" id="bJump">JUMP</button>
+    <button class="btn" id="bShoot">SHOOT</button>
+  </div>
+  <p class="hint">Hit the alien 3 times before it hits you. Jump over pink lasers!</p>
+</section>
+
+<style>
+.card{position:relative;background:var(--panel);border:4px solid var(--ink);border-radius:12px;box-shadow:inset 0 0 0 3px var(--blue),0 6px 0 var(--ink);padding:40px 12px 18px;margin-top:34px}
+.tab{position:absolute;left:50%;top:-20px;transform:translateX(-50%);background:var(--blue);border:3px solid var(--ink);border-radius:4px;padding:11px 14px;font-size:clamp(10px,3.3vw,13px);white-space:nowrap;box-shadow:inset 0 3px 0 var(--blue2),inset 0 -4px 0 var(--blue3),0 3px 0 var(--ink);text-shadow:2px 2px 0 var(--ink)}
+.hero{text-align:center;margin:4px 0 18px}
+.hero small{display:block;font-size:9px;color:var(--lite);margin-bottom:12px}
+.hero h2{font-size:clamp(17px,5.6vw,23px);line-height:1.4;text-shadow:3px 3px 0 var(--ink);font-weight:normal}
+.hero h2 span{color:var(--yel);display:block;font-size:.82em;margin-top:6px}
+.row{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr);border:3px solid var(--ink);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.row b{background:var(--blue);display:grid;place-items:center;font-size:clamp(8px,2.6vw,10px);font-weight:normal;text-shadow:2px 2px 0 var(--ink);box-shadow:inset 0 3px 0 var(--blue2),inset 0 -3px 0 var(--blue3);border-right:3px solid var(--ink);padding:4px}
+.row div{background:#10132a;padding:13px 10px;font-size:clamp(9px,3vw,11px);line-height:1.6}
+.addr{font-family:'VT323',monospace;font-size:19px;color:var(--lite);line-height:1.05;margin-top:6px;display:block}
+.loc{display:flex;justify-content:space-between;align-items:center;gap:8px}.mapl{flex:none;font-size:9px;color:var(--yel);border:2px solid var(--yel);border-radius:4px;padding:7px 8px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mini .btn{font-size:10px;padding:13px 4px;background:#273057;box-shadow:inset 0 3px 0 #3a4677,inset 0 -3px 0 #1a2140,0 3px 0 var(--ink)}
+.count{text-align:center;font-family:'VT323',monospace;font-size:22px;color:var(--lite);margin-top:16px}
+.count b{color:var(--yel);font-weight:normal}
+</style>
+<section class="card" aria-label="Birthday invitation">
+  <div class="tab">BIRTHDAY INVITATION</div>
+  <div class="hero">
+    <small>★ YOU'RE INVITED ★</small>
+    <h2>RIDIT SINGHAL<span>IS TURNING 10!</span></h2>
+  </div>
+  <div class="row"><b>DATE</b><div>WED, 23 DEC 2026</div></div>
+  <div class="row"><b>TIME</b><div>5:30 PM</div></div>
+  <div class="row"><b>LOCATION</b><div><span class="loc">JACK N JOEY<a class="mapl" id="mapMain" target="_blank" rel="noopener">MAP ↗</a></span><span class="addr">C-3/9, Pocket C3, Phase 2, Ashok Vihar, Delhi 110052</span></div></div>
+  <p class="count" id="count">&nbsp;</p>
+</section>
+</main>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(5,8,25,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:20;overflow-y:auto}
+.modal.show{display:flex}
+.mbox{position:relative;width:100%;max-width:400px;background:var(--panel);border:4px solid var(--ink);border-radius:12px;box-shadow:inset 0 0 0 3px var(--blue),0 8px 0 var(--ink);padding:22px 14px 16px;text-align:center;animation:pop .35s steps(4);margin:auto}
+.mbox img{width:84px;image-rendering:pixelated;display:block;margin:0 auto 12px}
+.mbox h3{font-size:clamp(17px,5.4vw,22px);font-weight:normal;text-shadow:3px 3px 0 var(--ink);margin-bottom:10px}
+.mbox .sc{font-size:10px;color:var(--lite);margin-bottom:14px}
+.mbox p{font-family:'VT323',monospace;font-size:21px;line-height:1.1;color:#dfe8ff;margin-bottom:12px}
+.mbox .who{font-size:clamp(12px,3.9vw,15px);color:var(--yel);line-height:1.6;margin:4px 0 14px;text-shadow:2px 2px 0 var(--ink)}
+.det{background:#10132a;border:3px solid var(--ink);border-radius:6px;padding:10px;text-align:left;font-family:'VT323',monospace;font-size:20px;line-height:1.15;margin-bottom:14px}
+.det span{color:var(--lite)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.acts .btn{font-size:11px;padding:15px 4px;color:#fff}
+.acts .wide{grid-column:1/-1;font-size:16px;color:var(--yel);padding:16px}
+.x{position:absolute;right:6px;top:6px}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const VENUE='Jack n Joey, C-3/9, Pocket C3, Phase 2, Ashok Vihar, Delhi 110052';
+const MAP='https://maps.app.goo.gl/uixpXxq39ZuKhm2HA';
+const CAL='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent("Ridit's 10th Birthday — Space Party")+'&dates=20261223T120000Z/20261223T143000Z&location='+encodeURIComponent(VENUE)+'&details='+encodeURIComponent("Ridit Singhal turns 10! Space party at Jack n Joey, 5:30 PM.");
+const WA='https://wa.me/?text='+encodeURIComponent("Hi! We'll be there for Ridit's 10th birthday space party on 23 Dec at 5:30 PM 🚀");
+$('#mapMain').href=MAP;
+
+/* ---------- countdown ---------- */
+const PARTY=new Date('2026-12-23T17:30:00+05:30');
+function tick(){const d=PARTY-Date.now(),el=$('#count');
+ if(d<=0){el.innerHTML=d>-4*36e5?'<b>MISSION IS LIVE!</b>':'Thanks for flying with us ★';return}
+ const D=Math.floor(d/864e5),Hh=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,p=n=>String(n).padStart(2,'0');
+ el.innerHTML='LAUNCH IN <b>'+p(D)+'D '+p(Hh)+'H '+p(M)+'M</b>'}
+tick();setInterval(tick,15000);
+
+/* ---------- pixel art ---------- */
+const PAL={K:'#0d0f1e',H:'#1b1d36',S:'#f3c7a1',C:'#eef2ff',P:'#2f55c0',W:'#ffffff',G:'#a9b9de',L:'#4fb0e6',l:'#8fe0f5',A:'#a6f0ff',M:'#1b3c78',D:'#2a4d9e',T:'#4fb0e6',w:'#ffffff',R:'#ff4d6d',E:'#2b3463',U:'#7d8fc4',Y:'#ffd84a'};
+const P_TOP=["....KKKKK.....","...KHHHHHK....","..KHHHHHHHK...","..KHHSSSHHK...","..KHSSSSSSK...","..KSSKSSKSK...","..KSSKSSKSK...","...KSSSSSK....","..KKCCCCCKKKK.",".KSCCCCCCSGGGK",".KSKCCCCCKKKK.","..KKPPPPPK...."];
+const P_IDLE=P_TOP.concat(["...KPPKPPK....","...KPK.KPK....","..KWWK.KWWK...","..KKKK.KKKK..."]);
+const P_WALK=P_TOP.concat(["...KPPKPPK....","..KPK..KPK....",".KWWK..KWWK...",".KKKK..KKKK..."]);
+const A_TOP=["...A.....A....","...K.....K....","....K...K.....","...KKKKKKK....","..KLLLLLLLK...",".KLLLLLLLLLK..",".KLKKLLLKKlK..",".KLKwLLLKwlK..",".KLLLLLLLLlK..","..KlLLMLLlK...","...KKLLLKK....","KKKKlLLLlK....","KGGGTLLLLlK...",".KKKKlLLlK...."];
+const A_IDLE=A_TOP.concat(["....KLKKLK....","....KLK.KLK...","...KDDK.KDDK.."]);
+const A_WALK=A_TOP.concat(["....KLKKLK....","...KLK..KLK...","..KDDK..KDDK.."]);
+const UFO=["......KKKK......","....KKAAAAKK....","..KKUUUUUUUUKK..",".KUUYUUYUUYUUUK.","KDDDDDDDDDDDDDDK",".KKDDKKKKKKDDKK.","...KK......KK..."];
+const HEART=[".KK.KK.","KRRKRRK","KRRRRRK",".KRRRK.","..KRK..","...K..."];
+const HEART_E=HEART.map(r=>r.replace(/R/g,'E'));
+
+const W=200,H=168,GROUND=124,VW=150,OX=25,OY=26;
+const cv=$('#cv'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
+function spr(m,x,y,tint,c=ctx){x=Math.round(x);y=Math.round(y);for(let j=0;j<m.length;j++){const r=m[j];for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.')continue;c.fillStyle=tint&&ch!=='K'?tint:PAL[ch];c.fillRect(x+i,y+j,1,1)}}}
+function sprURL(m,s){const c=document.createElement('canvas');c.width=m[0].length*s;c.height=m.length*s;const x=c.getContext('2d');for(let j=0;j<m.length;j++)for(let i=0;i<m[j].length;i++){const ch=m[j][i];if(ch==='.')continue;x.fillStyle=PAL[ch];x.fillRect(i*s,j*s,s,s)}return c.toDataURL()}
+
+/* ---------- background (pre-rendered) ---------- */
+const bg=document.createElement('canvas');bg.width=W;bg.height=H;const b=bg.getContext('2d');
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+['#19378f','#1c3d9a','#1f43a5','#2249b0','#254fba','#2855c3','#2b5acb'].forEach((c,i,a)=>{b.fillStyle=c;const h=H/a.length;b.fillRect(0,Math.floor(i*h),W,Math.ceil(h)+1)});
+for(let i=0;i<80;i++){b.fillStyle=rnd()<.7?'#5379d8':'#a9c2f7';b.fillRect(rnd()*W|0,rnd()*H*.85|0,1,1)}
+const disc=(cx,cy,r,fn)=>{for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)if(dx*dx+dy*dy<=r*r+r*.6)fn(cx+dx,cy+dy,dx,dy)};
+// planet with ring
+const pX=52,pY=44,pR=9;
+const ring=front=>{for(let dx=-21;dx<=21;dx++)for(let dy=-12;dy<=12;dy++){const ry=dy-dx*.3,e=dx*dx/400+ry*ry/16;if(e>.72&&e<1.12&&(ry>0)===front){b.fillStyle=e<.9?'#8fb0f2':'#6d90e2';b.fillRect(pX+dx,pY+dy,1,1)}}};
+ring(false);
+disc(pX,pY,pR,(x,y,dx,dy)=>{const l=(dx+dy)/(pR*1.4);let c=l<-.35?'#93b3f4':l<.3?'#6a8fe0':'#4d70c8';if(Math.abs(dy-2-dx*.3)<1.1)c='#5a7fd6';b.fillStyle=c;b.fillRect(x,y,1,1)});
+ring(true);
+// pixel clouds
+function cloud(cx,cy,blobs){for(const [ox,oy,r] of blobs)disc(cx+ox,cy+oy,r,(x,y,dx,dy)=>{b.fillStyle=dy<-r*.35?'#6f9cf5':'#4a80ea';b.fillRect(x,y,1,1)})}
+cloud(-2,72,[[0,0,5],[8,-2,6],[16,1,4]]);
+cloud(180,78,[[0,0,5],[9,-3,6],[17,0,5]]);
+cloud(0,158,[[0,0,11],[15,-5,12],[30,2,10],[42,7,8]]);
+cloud(150,156,[[0,4,8],[12,-4,12],[28,-1,11],[42,3,9]]);
+// floating asteroid platform
+for(let r=0;r<42;r++){
+ let hw=72*(1-Math.pow(r/42,1.5))+(rnd()*3-1.5);if(hw<1.5)break;
+ const x0=Math.round(100-hw),x1=Math.round(100+hw);
+ for(let x=x0;x<=x1;x++){let c;
+  if(r===0)c='#0d0f1e';else if(r<3)c=rnd()<.15?'#a7bdf0':'#8aa6e8';else if(r<5)c='#6481cf';
+  else{const n=rnd();c=n<.1?'#202d58':n<.5?'#3a4e93':'#33467f'}
+  if(x===x0||x===x1)c='#0d0f1e';b.fillStyle=c;b.fillRect(x,GROUND+r,1,1)}}
+for(let k=0;k<14;k++){let x=40+rnd()*120|0,y=GROUND+7+rnd()*18|0;b.fillStyle='#22305e';for(let s=0;s<5;s++){b.fillRect(x,y,1,1);x+=rnd()<.5?1:-1;y++}}
+for(let k=0;k<7;k++){const x=50+rnd()*100|0,top=GROUND+14+rnd()*8|0,len=5+rnd()*9|0;b.fillStyle='#0d0f1e';b.fillRect(x-1,top,3,len+1);b.fillStyle='#2a3a73';b.fillRect(x,top,1,len)}
+disc(132,GROUND+40,3,(x,y)=>{b.fillStyle='#33467f';b.fillRect(x,y,1,1)});
+const SPARK=[[150,40],[164,58],[34,96],[104,44],[78,34],[170,104],[126,66]];
+
+/* ---------- sound ---------- */
+let AC=null,soundOn=true;
+function ac(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function tone(f1,f2,dur,type='square',vol=.05,delay=0){if(!soundOn)return;const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t0=a.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f1,t0);o.frequency.exponentialRampToValueAtTime(Math.max(f2,30),t0+dur);g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+dur+.03)}catch(e){}}
+const SFX={shoot:()=>tone(980,320,.09),eshoot:()=>tone(520,170,.13,'sawtooth',.035),jump:()=>tone(300,720,.12,'square',.035),hit:()=>tone(220,55,.22,'square',.07),hurt:()=>tone(160,40,.32,'sawtooth',.07),dodge:()=>tone(1400,1400,.04,'square',.025),beep:()=>tone(660,660,.1),go:()=>tone(990,990,.28),
+ win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,f,.15,'square',.05,i*.11)),lose:()=>[440,330,247,165].forEach((f,i)=>tone(f,f*.94,.24,'triangle',.07,i*.17)),beam:()=>tone(200,900,1.4,'sine',.05)};
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+
+/* ---------- game state ---------- */
+const P={},A={};let bullets=[],parts=[],texts=[],ufo=null,state='title',score=0,shake=0,t=0,cdT=0,goT=0,endT=0,result=null;
+const input={l:false,r:false,jump:false,shoot:false};
+const clamp=(v,a,z)=>v<a?a:v>z?z:v;
+function reset(){
+ Object.assign(P,{x:50,y:GROUND-16,vy:0,w:14,h:16,lives:3,inv:0,cool:0,walk:0,ground:true,gone:false,lift:false,beamT:0});
+ Object.assign(A,{x:136,y:GROUND-17,vy:0,w:14,h:17,lives:3,inv:0,walk:0,ground:true,gone:false,tx:136,tt:40,st:90});
+ bullets=[];parts=[];texts=[];ufo=null;score=0;result=null;
+}
+reset();
+const big=$('#big'),startB=$('#start');
+function showBig(s,cls){big.textContent=s;big.style.display=s?'':'none';big.className='big'+(cls?' '+cls:'');void big.offsetWidth;big.classList.add('pop')}
+function startGame(){ac();closeModal();reset();state='count';cdT=0;startB.style.display='none';showBig('')}
+function burst(x,y,col,n,sp=2){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=.4+Math.random()*sp;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-.5,life:22+Math.random()*26,col})}}
+function float(x,y,s,col){texts.push({x,y,s,col,life:46})}
+function fire(e,dir){
+ if(dir>0){bullets.push({x:e.x+14,y:e.y+9,vx:2.8,o:'p'});SFX.shoot();burst(e.x+14,e.y+9,'#ffffff',3,.8)}
+ else{const rage=3-A.lives;bullets.push({x:e.x-4,y:e.y+12,vx:-(1.75+rage*.28),o:'a'});SFX.eshoot();burst(e.x,e.y+12,'#ff9be6',3,.8)}
+}
+function hit(bl,e){return bl.x+4>e.x+2&&bl.x<e.x+e.w-2&&bl.y>=e.y+1&&bl.y<=e.y+e.h-1}
+function damage(e,bl){
+ e.lives--;e.inv=54;shake=8;
+ if(e===A){score+=100;float(A.x+7,A.y-5,'+100','#ffd84a');SFX.hit();burst(bl.x,bl.y,'#8fe0f5',12)}
+ else{SFX.hurt();buzz(90);burst(bl.x,bl.y,'#ff5fd2',12)}
+ if(e.lives<=0){state='end';
+  if(e===A){A.gone=true;burst(A.x+7,A.y+8,'#8fe0f5',40,2.6);burst(A.x+7,A.y+8,'#ffd84a',24,2);score+=P.lives*200;if(P.lives)float(100,70,'BONUS +'+P.lives*200,'#ffd84a');result='win';endT=110;SFX.win();buzz([60,40,60]);showBig('YOU WIN!','mid')}
+  else{result='lose';ufo={x:P.x-1,y:-12,leave:false};endT=230;SFX.lose();setTimeout(()=>SFX.beam(),900);showBig('CAPTURED!','mid')}}
+}
+function phys(e){if(e.gone||e.lift)return;e.vy+=.18;e.y+=e.vy;const f=GROUND-e.h;if(e.y>=f){e.y=f;e.vy=0;e.ground=true}}
+function ai(){
+ const rage=3-A.lives;
+ if(--A.tt<=0){A.tx=108+Math.random()*44;A.tt=45+Math.random()*70}
+ const dx=A.tx-A.x;if(Math.abs(dx)>1){A.x+=Math.sign(dx)*(.6+rage*.15);A.walk++}else A.walk=0;
+ A.x=clamp(A.x,106,152);
+ for(const bl of bullets)if(bl.o==='p'&&bl.x<A.x&&A.x-bl.x<36&&A.ground&&Math.random()<.022+rage*.012){A.vy=-3.1;A.ground=false}
+ if(A.ground&&Math.random()<.004){A.vy=-2.7;A.ground=false}
+ if(--A.st<=0){fire(A,-1);A.st=72-rage*14+Math.random()*55}
+}
+function step(){
+ t++;
+ if(state==='count'){cdT++;
+  if(cdT===1){showBig('3');SFX.beep()}else if(cdT===45){showBig('2');SFX.beep()}else if(cdT===90){showBig('1');SFX.beep()}
+  else if(cdT===135){showBig('FIGHT!');SFX.go();state='play';goT=45}}
+ if(state==='play'&&goT>0&&--goT===0)showBig('');
+ if(state==='play'||state==='end'){
+  if(state==='play'){
+   const dir=(input.r?1:0)-(input.l?1:0);P.x=clamp(P.x+dir*1.15,32,94);P.walk=dir?P.walk+1:0;
+   if(input.jump&&P.ground){P.vy=-3.3;P.ground=false;SFX.jump()}
+   if(input.shoot&&P.cool<=0){fire(P,1);P.cool=16}
+   ai();
+  }else if(result==='lose'&&A.ground&&t%40===0){A.vy=-2.6;A.ground=false}
+  phys(P);phys(A);
+  if(P.cool>0)P.cool--;if(P.inv>0)P.inv--;if(A.inv>0)A.inv--;
+  for(const bl of bullets){bl.x+=bl.vx;const tg=bl.o==='p'?A:P;
+   if(state==='play'&&!tg.gone&&tg.inv<=0&&hit(bl,tg)){bl.dead=true;damage(tg,bl);continue}
+   if(bl.o==='a'&&!bl.passed&&bl.x+4<P.x){bl.passed=true;if(state==='play'){score+=10;float(P.x+7,P.y-5,'+10','#a9c8ff');SFX.dodge()}}
+   if(bl.x<-8||bl.x>W+8)bl.dead=true}
+  bullets=bullets.filter(q=>!q.dead);
+  if(ufo){
+   if(!ufo.leave){if(ufo.y<P.y-26)ufo.y+=1.1;else{ufo.beam=true;if(++P.beamT>40){P.lift=true;P.y-=.55}if(P.lift&&P.y<ufo.y+5){P.gone=true;ufo.leave=true;ufo.beam=false;burst(ufo.x+8,ufo.y+6,'#a6f0ff',14,1)}}}
+   else{ufo.y-=1.6;ufo.x+=1.3}}
+  if(state==='end'&&--endT<=0){state='done';openResult()}
+ }
+ for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.life--}parts=parts.filter(p=>p.life>0);
+ for(const s of texts){s.y-=.35;s.life--}texts=texts.filter(s=>s.life>0);
+ input.jump=input.shoot=false;
+}
+function ptext(s,x,y,col){ctx.font='8px "Press Start 2P"';ctx.textBaseline='top';const w=ctx.measureText(s).width;x=Math.round(x-w/2);y=Math.round(y);ctx.fillStyle=PAL.K;for(const [a,c] of [[-1,0],[1,0],[0,-1],[0,1],[1,1]])ctx.fillText(s,x+a,y+c);ctx.fillStyle=col;ctx.fillText(s,x,y)}
+function shadow(e){if(e.gone)return;const lift=GROUND-e.h-e.y,w=Math.max(4,10-lift/4)|0;ctx.fillStyle='#5d78c4';ctx.fillRect(Math.round(e.x+7-w/2),GROUND+1,w,2)}
+function render(){
+ ctx.save();ctx.translate(-OX,-OY);if(shake>0){ctx.translate(Math.round((Math.random()*2-1)*shake*.35),Math.round((Math.random()*2-1)*shake*.35));shake--}
+ ctx.drawImage(bg,0,0);
+ SPARK.forEach(([x,y],i)=>{const ph=((t>>4)+i*2)%7;if(ph<2){ctx.fillStyle='#bcd3ff';ctx.fillRect(x-ph-1,y,ph*2+3,1);ctx.fillRect(x,y-ph-1,1,ph*2+3);ctx.fillStyle='#fff';ctx.fillRect(x,y,1,1)}});
+ shadow(P);shadow(A);
+ if(ufo&&ufo.beam&&t%4<3){ctx.fillStyle='rgba(166,240,255,.32)';ctx.beginPath();ctx.moveTo(ufo.x+4,ufo.y+7);ctx.lineTo(ufo.x+12,ufo.y+7);ctx.lineTo(ufo.x+19,GROUND);ctx.lineTo(ufo.x-3,GROUND);ctx.fill()}
+ const bob=state==='title'?((t>>5)%2):0;
+ const draw=(e,idle,walk)=>{if(e.gone)return;const blink=e.inv>0&&e.inv<44&&(e.inv>>2)%2;if(blink)return;spr(e.ground&&e.walk&&((e.walk>>3)%2)?walk:idle,e.x,e.y-bob,e.inv>44?'#ffffff':null)};
+ draw(P,P_IDLE,P_WALK);draw(A,A_IDLE,A_WALK);
+ if(ufo)spr(UFO,ufo.x,ufo.y);
+ for(const q of bullets){if(q.o==='p'){ctx.fillStyle='#6fe0ff';ctx.fillRect(q.x-1,q.y-1,7,3);ctx.fillStyle='#fff';ctx.fillRect(q.x,q.y,5,1)}else{ctx.fillStyle='#ff5fd2';ctx.fillRect(q.x-1,q.y-1,7,3);ctx.fillStyle='#ffe0f7';ctx.fillRect(q.x,q.y,5,1)}}
+ for(const p of parts){ctx.fillStyle=p.col;ctx.fillRect(p.x|0,p.y|0,p.life>30?2:1,p.life>30?2:1)}
+  if(state==='title'){ptext('P1',P.x+7,P.y-13-bob,'#fff');ptext('P2',A.x+7,A.y-13-bob,'#fff')}
+ for(const s of texts)ptext(s.s,s.x,s.y,s.col);
+ ctx.restore();
+ if(state!=='title'){
+  ptext('P1',12,4,'#fff');for(let i=0;i<3;i++)spr(i<P.lives?HEART:HEART_E,22+i*8,5);
+  ptext('P2',VW-12,4,'#fff');for(let i=0;i<3;i++)spr(i<A.lives?HEART:HEART_E,VW-29-i*8,5);
+  ptext(String(score).padStart(5,'0'),VW/2,15,'#ffd84a');
+ }
+}
+let last=performance.now(),acc=0;
+function loop(now){acc+=Math.min(now-last,100);last=now;while(acc>=1000/60){step();acc-=1000/60}render();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* ---------- controls ---------- */
+const bMove=$('#bMove'),triL=$('#triL'),triR=$('#triR');
+function setDir(e){const r=bMove.getBoundingClientRect(),left=e.clientX<r.left+r.width/2;input.l=left;input.r=!left;triL.classList.toggle('lit',left);triR.classList.toggle('lit',!left)}
+function stopMove(){input.l=input.r=false;bMove.classList.remove('on');triL.classList.remove('lit');triR.classList.remove('lit')}
+bMove.addEventListener('pointerdown',e=>{e.preventDefault();ac();try{bMove.setPointerCapture(e.pointerId)}catch(_){}bMove.classList.add('on');setDir(e)});
+bMove.addEventListener('pointermove',e=>{if(bMove.classList.contains('on'))setDir(e)});
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>bMove.addEventListener(n,stopMove));
+bMove.addEventListener('contextmenu',e=>e.preventDefault());
+function tapBtn(el,key){
+ el.addEventListener('pointerdown',e=>{e.preventDefault();ac();el.classList.add('on');if(state==='title'||state==='done'){startGame();return}input[key]=true});
+ ['pointerup','pointercancel','pointerleave'].forEach(n=>el.addEventListener(n,()=>el.classList.remove('on')));
+ el.addEventListener('contextmenu',e=>e.preventDefault());
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'){if(state==='title'||state==='done')startGame();else input[key]=true}});
+}
+tapBtn($('#bJump'),'jump');tapBtn($('#bShoot'),'shoot');
+startB.addEventListener('click',startGame);
+addEventListener('keydown',e=>{
+ if($('#modal').classList.contains('show')){if(e.key==='Escape')closeModal();return}
+ const k=e.key;
+ if(k==='ArrowLeft'||k==='a')input.l=true;else if(k==='ArrowRight'||k==='d')input.r=true;
+ else if(k==='ArrowUp'||k==='w'){e.preventDefault();state==='title'||state==='done'?startGame():input.jump=true}
+ else if(k===' '){e.preventDefault();state==='title'||state==='done'?startGame():input.shoot=true}
+});
+addEventListener('keyup',e=>{const k=e.key;if(k==='ArrowLeft'||k==='a')input.l=false;if(k==='ArrowRight'||k==='d')input.r=false});
+const sndIco=$('#sndIco');
+$('#snd').addEventListener('click',()=>{soundOn=!soundOn;sndIco.innerHTML=soundOn?'<path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 8.5q2 3.5 0 7" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M18 6q4 6 0 12" stroke="currentColor" stroke-width="2.2" fill="none"/>':'<path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 9l6 6M21 9l-6 6" stroke="currentColor" stroke-width="2.4"/>';if(soundOn)SFX.beep()});
+
+/* ---------- popups ---------- */
+const modal=$('#modal'),mbox=$('#mbox');
+const DET='<div class="det"><span>WHEN:</span> Wed, 23 Dec · 5:30 PM<br><span>WHERE:</span> Jack n Joey, Ashok Vihar</div>';
+const ACTS=(again)=>'<div class="acts"><a class="btn" href="'+MAP+'" target="_blank" rel="noopener">MAP ↗</a><button class="btn" data-again>'+again+'</button></div>';
+const X='<button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M5 5l14 14M19 5L5 19"/></svg></button>';
+function openModal(html){mbox.innerHTML=X+html;modal.classList.add('show');const a=mbox.querySelector('[data-again]');if(a)a.addEventListener('click',startGame);mbox.querySelector('[data-close]').addEventListener('click',closeModal)}
+function closeModal(){if(!modal.classList.contains('show'))return;modal.classList.remove('show');if(state==='done'){showBig('');startB.textContent='▶ PLAY AGAIN';startB.style.display=''}}
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+function openResult(){
+ if(result==='win')openModal('<img src="'+sprURL(P_IDLE,6)+'" alt=""><h3 style="color:var(--yel)">YOU WON!</h3><p>Your prize: a pass to Ridit\'s 10th birthday party.</p>'+DET+ACTS('▶ PLAY AGAIN'));
+ else openModal('<img src="'+sprURL(UFO,5)+'" alt=""><h3 style="color:var(--pink)">CAPTURED!</h3><p>The aliens are taking you to Ridit\'s 10th birthday party.</p>'+DET+ACTS('▶ TRY AGAIN'));
+}
+$('#menu').addEventListener('click',()=>openModal('<img src="'+sprURL(A_IDLE,5)+'" alt=""><h3>HOW TO PLAY</h3><p style="text-align:left">★ Hold <b style="color:var(--yel);font-weight:normal">MOVE</b>: left half walks back, right half walks forward.<br>★ <b style="color:var(--yel);font-weight:normal">JUMP</b> over the pink alien lasers.<br>★ <b style="color:var(--yel);font-weight:normal">SHOOT</b> to fire your blaster.<br>★ 3 lives each. +100 a hit, +10 a dodge, bonus for lives left.<br>★ Keyboard: arrows to move and jump, space to shoot.</p><div class="acts"><button class="btn wide" data-again>▶ START</button></div>'));
+}
+</script>
+</body>
+</html>
